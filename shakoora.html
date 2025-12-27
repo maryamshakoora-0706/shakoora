@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Maryam's Music Player</title>
+
+<style>
+body {
+  background: #121212;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+
+/* Player box */
+.player {
+  width: 320px;
+  background: #181818;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+/* Album image */
+.cover {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* Song info */
+.info {
+  margin: 12px 0;
+}
+.info h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.info p {
+  margin: 4px 0 0;
+  color: #b3b3b3;
+  font-size: 14px;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn {
+  background: none;
+  border: none;
+  color: #b3b3b3;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Hide checkbox */
+#play {
+  display: none;
+}
+
+/* Play button */
+.play-btn {
+  width: 50px;
+  height: 50px;
+  background: #1db954;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Play icon */
+.play-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-40%, -50%);
+  border-style: solid;
+  border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent #000;
+}
+
+/* Pause icon */
+#play:checked + .play-btn::before {
+  width: 6px;
+  height: 18px;
+  background: #000;
+  transform: translate(-8px, -50%);
+  border: none;
+}
+#play:checked + .play-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(4px, -50%);
+  width: 6px;
+  height: 18px;
+  background: #000;
+}
+
+/* Animation when playing */
+#play:checked ~ .cover {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+
+  <img class="cover"
+       src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmYDGZyXxdFTJJZrYQErvrxPkXLa6L7Kzrsg&s"
+       alt="Album Cover">
+
+  <div class="info">
+    <h3>My Favorite Song</h3>
+    <p>Maryam Shakoora M</p>
+  </div>
+
+  <div class="controls">
+    <span class="btn">⏮</span>
+
+    <input type="checkbox" id="play">
+    <label for="play" class="play-btn"></label>
+
+    <span class="btn">⏭</span>
+  </div>
+
+</div>
+
+</body>
+</html>
